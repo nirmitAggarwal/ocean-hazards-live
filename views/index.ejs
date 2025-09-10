@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Ocean Hazards - Live Map</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="/public/css/style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="brand">
+        <div class="logo">≋</div>
+        <div>
+          <h1>OCEAN HAZARDS</h1>
+          <p>REAL-TIME REPORTING SYSTEM</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <aside class="sidebar">
+        <div class="cards">
+          <div class="card blue">
+            <div class="count"><%= reports.length %></div>
+            <div>ACTIVE REPORTS</div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="map-wrap">
+        <h2 class="map-title">LIVE HAZARD MAP</h2>
+        <div id="map"></div>
+      </section>
+    </main>
+
+    <script>
+      window.INIT_REPORTS = <%- JSON.stringify(reports || []) %>;
+    </script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="/public/js/main.js"></script>
+  </body>
+</html>
